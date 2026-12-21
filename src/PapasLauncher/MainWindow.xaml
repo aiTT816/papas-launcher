@@ -1,0 +1,276 @@
+<Window x:Class="PapasLauncher.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Papa's Launcher"
+        Width="1180" Height="780"
+        MinWidth="920" MinHeight="620"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen">
+    <Border x:Name="RootBorder" Background="{DynamicResource AppBackgroundBrush}">
+        <Grid Margin="22,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="50" Height="50" CornerRadius="13" Margin="0,0,14,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                            <GradientStop Color="#F07D3A" Offset="0" />
+                            <GradientStop Color="#B33A1F" Offset="1" />
+                        </LinearGradientBrush>
+                    </Border.Background>
+                    <TextBlock x:Name="LogoGlyphText" Text="老" FontSize="24" FontWeight="Bold"
+                               Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Border>
+
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock x:Name="TitleText" FontSize="23" FontWeight="Bold" />
+                    <TextBlock x:Name="SubtitleText" FontSize="12.5"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                </StackPanel>
+
+                <Grid Grid.Column="2" Width="252" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <TextBox x:Name="SearchBox" TextChanged="SearchBox_TextChanged" />
+                    <TextBlock x:Name="SearchPlaceholderText" Margin="11,0,0,0" VerticalAlignment="Center"
+                               IsHitTestVisible="False"
+                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                </Grid>
+
+                <Button x:Name="LanguageButton" Grid.Column="3" Margin="0,0,10,0" VerticalAlignment="Center"
+                        Style="{StaticResource GhostButton}" Click="LanguageButton_Click" />
+                <Button x:Name="SettingsButton" Grid.Column="4" VerticalAlignment="Center"
+                        Style="{StaticResource GhostButton}" Click="SettingsButton_Click" />
+            </Grid>
+
+            <!-- Main view -->
+            <Grid x:Name="MainView" Grid.Row="1">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <!-- Today's menu -->
+                        <Border Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                CornerRadius="18" Padding="20" Margin="0,0,0,18">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <Border x:Name="TodayIconBorder" Grid.Column="0" Width="88" Height="88"
+                                        CornerRadius="18" Margin="0,0,18,0">
+                                    <TextBlock x:Name="TodayGlyphText" FontSize="38" FontWeight="Bold"
+                                               Foreground="White" HorizontalAlignment="Center"
+                                               VerticalAlignment="Center" />
+                                </Border>
+
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <TextBlock x:Name="TodayLabelText" FontSize="12" FontWeight="SemiBold"
+                                               Foreground="{DynamicResource AccentBrush}" />
+                                    <TextBlock x:Name="TodayNameText" FontSize="22" FontWeight="Bold"
+                                               Margin="0,2,0,2" TextWrapping="Wrap" />
+                                    <TextBlock x:Name="TodayMetaText" FontSize="13"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <TextBlock x:Name="TodayStatsText" FontSize="12.5" Margin="0,4,0,0"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                    <TextBlock x:Name="TodayHintText" FontSize="12" Margin="0,6,0,0"
+                                               Foreground="{DynamicResource TextSecondaryBrush}" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" VerticalAlignment="Center" MinWidth="128">
+                                    <Button x:Name="TodayPlayButton" Style="{StaticResource PrimaryButton}"
+                                            Margin="0,0,0,8" Click="TodayPlayButton_Click" />
+                                    <Button x:Name="TodayShuffleButton" Style="{StaticResource GhostButton}"
+                                            Margin="0,0,0,8" Click="TodayShuffleButton_Click" />
+                                    <Button x:Name="TodayFavoriteButton" Style="{StaticResource GhostButton}"
+                                            Click="TodayFavoriteButton_Click" />
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Filters + summary -->
+                        <Grid Margin="0,0,0,14">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel x:Name="FilterPanel" Grid.Column="0" Orientation="Horizontal">
+                                <Button x:Name="FilterAllButton" Tag="All" Margin="0,0,8,0"
+                                        Style="{StaticResource ChipButton}" Click="FilterButton_Click" />
+                                <Button x:Name="FilterFavoritesButton" Tag="Favorites" Margin="0,0,8,0"
+                                        Style="{StaticResource ChipButton}" Click="FilterButton_Click" />
+                                <Button x:Name="FilterRecentButton" Tag="Recent" Margin="0,0,8,0"
+                                        Style="{StaticResource ChipButton}" Click="FilterButton_Click" />
+                                <Button x:Name="FilterFlashButton" Tag="Flash" Margin="0,0,8,0"
+                                        Style="{StaticResource ChipButton}" Click="FilterButton_Click" />
+                                <Button x:Name="FilterDeluxeButton" Tag="Deluxe"
+                                        Style="{StaticResource ChipButton}" Click="FilterButton_Click" />
+                            </StackPanel>
+                            <TextBlock x:Name="SummaryText" Grid.Column="1" VerticalAlignment="Center"
+                                       FontSize="12.5" Foreground="{DynamicResource TextSecondaryBrush}" />
+                        </Grid>
+
+                        <TextBlock x:Name="EmptyText" Visibility="Collapsed" HorizontalAlignment="Center"
+                                   Margin="0,40,0,40" FontSize="14"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+
+                        <ItemsControl x:Name="GamesItems">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="216" Margin="0,0,14,14" Padding="16" CornerRadius="16"
+                                            Background="{DynamicResource SurfaceBrush}"
+                                            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                            Cursor="Hand" Tag="{Binding Id}"
+                                            MouseLeftButtonUp="Card_MouseLeftButtonUp">
+                                        <StackPanel>
+                                            <Grid Margin="0,0,0,12">
+                                                <Border Width="64" Height="64" CornerRadius="14"
+                                                        HorizontalAlignment="Left"
+                                                        Background="{Binding IconBrush}">
+                                                    <TextBlock Text="{Binding Glyph}" FontSize="28" FontWeight="Bold"
+                                                               Foreground="White" HorizontalAlignment="Center"
+                                                               VerticalAlignment="Center" />
+                                                </Border>
+                                                <Button Style="{StaticResource IconButton}"
+                                                        HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                        Content="{Binding FavoriteGlyph}"
+                                                        Foreground="{Binding FavoriteBrush}"
+                                                        Tag="{Binding Id}" Click="FavoriteButton_Click" />
+                                            </Grid>
+                                            <TextBlock Text="{Binding DisplayName}" FontSize="16.5" FontWeight="SemiBold"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Subtitle}" FontSize="12" Margin="0,2,0,0"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       TextWrapping="Wrap" />
+                                            <TextBlock Text="{Binding Meta}" FontSize="12" Margin="0,6,0,0"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            <TextBlock Text="{Binding StatsText}" FontSize="12" Margin="0,2,0,0"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            <TextBlock Text="{Binding LastPlayedText}" FontSize="12" Margin="0,2,0,0"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}" />
+                                            <TextBlock Text="{Binding InstalledText}" FontSize="11.5" Margin="0,6,0,0"
+                                                       Foreground="{Binding InstalledBrushValue}" />
+                                            <Button Style="{StaticResource PrimaryButton}" Margin="0,12,0,0"
+                                                    Content="{Binding PlayText}" Tag="{Binding Id}"
+                                                    Click="PlayButton_Click" />
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <TextBlock x:Name="FooterText" FontSize="11.5" TextWrapping="Wrap" Margin="0,4,0,8"
+                                   Foreground="{DynamicResource TextSecondaryBrush}" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Settings view -->
+            <Grid x:Name="SettingsView" Grid.Row="1" Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel MaxWidth="760" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                            <Button x:Name="BackButton" Style="{StaticResource GhostButton}" Margin="0,0,14,0"
+                                    Click="BackButton_Click" />
+                            <TextBlock x:Name="SettingsTitleText" FontSize="21" FontWeight="Bold"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Appearance -->
+                        <Border Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                CornerRadius="16" Padding="20" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock x:Name="AppearanceTitleText" FontSize="16" FontWeight="SemiBold"
+                                           Margin="0,0,0,14" />
+
+                                <TextBlock x:Name="ThemeLabelText" FontSize="13" Margin="0,0,0,6" />
+                                <ComboBox x:Name="ThemeCombo" HorizontalAlignment="Left" Margin="0,0,0,16"
+                                          SelectionChanged="ThemeCombo_SelectionChanged" />
+
+                                <CheckBox x:Name="GlassCheckBox" Margin="0,0,0,6"
+                                          Checked="GlassCheckBox_Changed" Unchecked="GlassCheckBox_Changed" />
+                                <TextBlock x:Name="GlassHintText" FontSize="12" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4" />
+                                <TextBlock x:Name="GlassUnavailableText" FontSize="12" TextWrapping="Wrap"
+                                           Visibility="Collapsed"
+                                           Foreground="{DynamicResource DangerBrush}" Margin="0,0,0,12" />
+
+                                <TextBlock x:Name="LanguageLabelText" FontSize="13" Margin="0,10,0,6" />
+                                <ComboBox x:Name="LanguageCombo" HorizontalAlignment="Left" Margin="0,0,0,6"
+                                          SelectionChanged="LanguageCombo_SelectionChanged" />
+                                <TextBlock x:Name="LanguageHintText" FontSize="12" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Data -->
+                        <Border Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                CornerRadius="16" Padding="20" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock x:Name="DataTitleText" FontSize="16" FontWeight="SemiBold"
+                                           Margin="0,0,0,14" />
+
+                                <TextBlock x:Name="CacheLabelText" FontSize="13" FontWeight="SemiBold" />
+                                <TextBlock x:Name="CachePathText" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,2"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock x:Name="CacheSizeText" FontSize="12" Margin="0,0,0,4"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <TextBlock x:Name="CacheHintText" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,10"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+                                    <Button x:Name="ClearCacheButton" Style="{StaticResource GhostButton}"
+                                            Margin="0,0,10,0" Click="ClearCacheButton_Click" />
+                                    <Button x:Name="OpenCacheButton" Style="{StaticResource GhostButton}"
+                                            Click="OpenCacheButton_Click" />
+                                </StackPanel>
+
+                                <TextBlock x:Name="StatsLabelText" FontSize="13" FontWeight="SemiBold" />
+                                <TextBlock x:Name="StatsSummaryText" FontSize="12" Margin="0,4,0,10"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <Button x:Name="ClearStatsButton" Style="{StaticResource GhostButton}"
+                                        HorizontalAlignment="Left" Click="ClearStatsButton_Click" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Runtime -->
+                        <Border Background="{DynamicResource SurfaceBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1"
+                                CornerRadius="16" Padding="20" Margin="0,0,0,16">
+                            <StackPanel>
+                                <TextBlock x:Name="RuntimeTitleText" FontSize="16" FontWeight="SemiBold"
+                                           Margin="0,0,0,12" />
+                                <TextBlock x:Name="RuntimeText" FontSize="12.5" TextWrapping="Wrap"
+                                           LineHeight="20" Margin="0,0,0,14"
+                                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                                <Button x:Name="OpenAppFolderButton" Style="{StaticResource GhostButton}"
+                                        HorizontalAlignment="Left" Click="OpenAppFolderButton_Click" />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <TextBlock x:Name="StatusText" Grid.Row="2" Margin="0,12,0,0" FontSize="12"
+                       Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" />
+        </Grid>
+    </Border>
+</Window>
